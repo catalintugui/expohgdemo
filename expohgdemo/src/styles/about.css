@@ -44,6 +44,24 @@
   color: var(--ink-muted);
 }
 
+.about-team__list--groups {
+  gap: var(--space-md);
+}
+
+.about-team__group {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.about-team__group-role {
+  color: var(--ink);
+  font-weight: inherit;
+}
+
+.about-team__group .about-team__list {
+  margin-top: 0;
+}
+
 .about-contact__event {
   margin-top: var(--space-lg);
   display: grid;

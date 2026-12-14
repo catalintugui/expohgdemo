@@ -1,4 +1,3 @@
-import { ComingSoon } from '../components/ComingSoon'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useTranslation } from '../i18n/I18nContext'
 
@@ -11,5 +10,5 @@ export function HomePage() {
     path: '/',
   })
 
-  return <ComingSoon />
+  return null
 }
