@@ -1,5 +1,4 @@
 import { BauhausAccent } from '../components/BauhausAccent'
-import { ExhibitionEventLink } from '../components/ExhibitionEventLink'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useTranslation } from '../i18n/I18nContext'
 
@@ -33,51 +32,6 @@ export function AboutPage() {
           <h2>{page.archiveHeading}</h2>
           <div className="statement__text">
             {page.intro.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="about-team page-section">
-        <div className="container statement__inner">
-          <h2>{page.organizationHeading}</h2>
-          <div className="about-team__grid">
-            <div className="about-team__column">
-              <div className="about-team__block">
-                <span className="label">{page.researchHeading}</span>
-                <ul className="about-team__list">
-                  <li>
-                    {page.coordinatorName} — {page.coordinatorRole}
-                  </li>
-                </ul>
-              </div>
-              <div className="about-team__block">
-                <span className="label">{page.teamHeading}</span>
-                <ul className="about-team__list">
-                  {page.team.map((name) => (
-                    <li key={name}>{name}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="about-team__block">
-              <span className="label">{page.collaboratorsHeading}</span>
-              <ul className="about-team__list">
-                {page.collaborators.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="statement page-section">
-        <div className="container statement__inner">
-          <h2>{page.exhibitionHeading}</h2>
-          <div className="statement__text">
-            {page.exhibition.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
@@ -150,7 +104,6 @@ export function AboutPage() {
               </div>
             </div>
           </div>
-          <ExhibitionEventLink />
         </div>
       </section>
     </>

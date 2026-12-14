@@ -1,6 +1,5 @@
 @import './styles/tokens.css';
 @import './styles/base.css';
-@import './styles/coming-soon.css';
 @import './styles/utilities.css';
 @import './styles/header.css';
 @import './styles/status.css';
@@ -11,5 +10,6 @@
 @import './styles/project.css';
 @import './styles/teaser.css';
 @import './styles/visit.css';
+@import './styles/gallery.css';
 @import './styles/footer.css';
 @import './styles/home.css';

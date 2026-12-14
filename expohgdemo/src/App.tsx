@@ -9,6 +9,11 @@ const AboutPage = lazy(() =>
 const ExhibitionPage = lazy(() =>
   import('./pages/ExhibitionPage').then((m) => ({ default: m.ExhibitionPage })),
 )
+const ExhibitionIndexRedirect = lazy(() =>
+  import('./pages/ExhibitionPage').then((m) => ({
+    default: m.ExhibitionIndexRedirect,
+  })),
+)
 const LegacyProjectRedirect = lazy(() =>
   import('./pages/LegacyProjectRedirect').then((m) => ({
     default: m.LegacyProjectRedirect,
@@ -33,7 +38,8 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="exhibition" element={<ExhibitionPage />} />
+          <Route path="exhibition" element={<ExhibitionIndexRedirect />} />
+          <Route path="exhibition/:section" element={<ExhibitionPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="work/romania/:category/:slug" element={<ProjectPage />} />

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from '../i18n/I18nContext'
+import { ExhibitionNavDropdown } from './ExhibitionNavDropdown'
 import { LanguageSelector } from './LanguageSelector'
 import { SearchExpand } from './SearchExpand'
 import { WorkNavDropdown } from './WorkNavDropdown'
@@ -28,12 +29,7 @@ export function Header() {
           >
             {t.nav.homepage}
           </NavLink>
-          <NavLink
-            to="/exhibition"
-            className={({ isActive }) => (isActive ? 'is-active' : undefined)}
-          >
-            {t.nav.exhibition}
-          </NavLink>
+          <ExhibitionNavDropdown />
           <WorkNavDropdown />
           <NavLink
             to="/about"

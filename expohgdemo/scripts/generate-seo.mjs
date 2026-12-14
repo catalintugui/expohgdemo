@@ -125,7 +125,14 @@ async function writeRouteHtml(template, route) {
 
   await mkdir(path.dirname(filePath), { recursive: true })
 
-  let html = replaceMeta(template, route)
+  // Legacy /exhibition redirects in the app to /exhibition/general — mirror that
+  // in static meta so crawlers don't treat the old URL as a duplicate.
+  const metaRoute =
+    route.path === '/exhibition'
+      ? { ...route, path: '/exhibition/general' }
+      : route
+
+  let html = replaceMeta(template, metaRoute)
   html = injectRoot(html, route.body)
   await writeFile(filePath, html, 'utf8')
 }
@@ -184,14 +191,47 @@ async function main() {
     { slug: 'usa', label: ro.workPage.periodSua },
   ]
 
+  const exhibitionSections = [
+    {
+      slug: 'general',
+      label: ro.nav.exhibitionGeneral,
+      description: ro.exhibitionPage.seoGeneralDescription,
+      paragraphs: ro.exhibition.statement,
+      image: absoluteUrl('/exhibition/poster.jpg'),
+      priority: '0.9',
+    },
+    {
+      slug: 'opening',
+      label: ro.nav.exhibitionOpening,
+      description: ro.exhibitionPage.seoOpeningDescription,
+      paragraphs: [ro.exhibitionPage.openingLead],
+      image: absoluteUrl('/exhibition/opening/fasui/001.jpg'),
+      priority: '0.8',
+    },
+    {
+      slug: 'related-events',
+      label: ro.nav.exhibitionRelatedEvents,
+      description: ro.exhibitionPage.seoRelatedEventsDescription,
+      paragraphs: [ro.exhibitionPage.relatedEventsLead],
+      image: absoluteUrl('/exhibition/related-events/01.jpg'),
+      priority: '0.8',
+    },
+  ]
+
+  const exhibitionLinks = exhibitionSections.map((section) => ({
+    href: `/exhibition/${section.slug}`,
+    label: `${ro.exhibitionPage.heading} — ${section.label}`,
+  }))
+
   const sharedLinks = [
     { href: '/about', label: ro.homePage.exploreAbout },
-    { href: '/exhibition', label: ro.homePage.exploreExhibition },
+    { href: '/exhibition/general', label: ro.homePage.exploreExhibition },
+    ...exhibitionLinks.slice(1),
     { href: '/work/romania/housing', label: `${ro.homePage.exploreWork} — România` },
     { href: '/work/usa/housing', label: `${ro.homePage.exploreWork} — SUA` },
   ]
 
-  /** @type {Array<{path: string, title: string, description: string, body: string, image?: string, priority?: string, changefreq?: string}>} */
+  /** @type {Array<{path: string, title: string, description: string, body: string, image?: string, priority?: string, changefreq?: string, skipSitemap?: boolean}>} */
   const routes = []
 
   routes.push({
@@ -221,16 +261,46 @@ async function main() {
     }),
   })
 
+  for (const section of exhibitionSections) {
+    const pathName = `/exhibition/${section.slug}`
+    routes.push({
+      path: pathName,
+      title: `${section.label} — ${ro.exhibitionPage.heading} — ${ro.architect.name}`,
+      description: section.description,
+      image: section.image,
+      priority: section.priority,
+      changefreq: 'weekly',
+      body: seoShell({
+        heading: `${section.label} — ${ro.exhibitionPage.heading}`,
+        lead: ro.exhibition.title,
+        paragraphs: section.paragraphs,
+        links: [
+          ...exhibitionLinks.filter((link) => link.href !== pathName),
+          ...sharedLinks.filter(
+            (link) => !link.href.startsWith('/exhibition/'),
+          ),
+        ],
+      }),
+    })
+  }
+
+  // Legacy /exhibition index: keep a crawlable shell that canonicalizes to general.
+  const generalSection = exhibitionSections[0]
   routes.push({
     path: '/exhibition',
-    title: `${ro.exhibitionPage.heading} — ${ro.architect.name}`,
-    description: ro.exhibitionPage.lead,
-    priority: '0.9',
+    title: `${generalSection.label} — ${ro.exhibitionPage.heading} — ${ro.architect.name}`,
+    description: generalSection.description,
+    image: generalSection.image,
+    // Omit from sitemap via flag; still write HTML for old URLs.
+    skipSitemap: true,
     body: seoShell({
-      heading: `${ro.exhibitionPage.heading} — ${ro.architect.name}`,
-      lead: ro.exhibitionPage.lead,
-      paragraphs: ro.exhibition.statement,
-      links: sharedLinks,
+      heading: `${generalSection.label} — ${ro.exhibitionPage.heading}`,
+      lead: ro.exhibition.title,
+      paragraphs: [
+        'Această pagină redirecționează către secțiunea Date generale a expoziției.',
+        ...generalSection.paragraphs.slice(0, 1),
+      ],
+      links: exhibitionLinks,
     }),
   })
 
@@ -313,11 +383,13 @@ async function main() {
   }
 
   const sitemap = buildSitemap(
-    routes.map((route) => ({
-      path: route.path,
-      priority: route.priority,
-      changefreq: route.changefreq,
-    })),
+    routes
+      .filter((route) => !route.skipSitemap)
+      .map((route) => ({
+        path: route.path,
+        priority: route.priority,
+        changefreq: route.changefreq,
+      })),
   )
   await writeFile(path.join(DIST, 'sitemap.xml'), sitemap, 'utf8')
   // Keep public copy in sync for local reference / non-dist deploys

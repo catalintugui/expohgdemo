@@ -19,6 +19,9 @@
   "nav": {
     "homepage": "Homepage",
     "exhibition": "Exhibition",
+    "exhibitionGeneral": "General information",
+    "exhibitionOpening": "Opening",
+    "exhibitionRelatedEvents": "Related events",
     "work": "Work",
     "workRomania": "1933 - 1947 | ROMANIA",
     "workSua": "1947 - 1977 | USA",
@@ -43,25 +46,98 @@
     "uarAlt": "Uniunea Arhitecților din România"
   },
   "exhibition": {
-    "title": "",
-    "dates": "29 October — 19 November 2026",
+    "title": "Arch. Haralamb (Bubi) Georgescu — modernist horizons between Romania and the United States of America",
+    "dates": "29 October – 19 November 2026",
     "venue": "Mincu Gallery, Universitatea de Arhitectură și Urbanism „Ion Mincu”",
     "street": "",
     "city": "Bucharest",
     "admission": "Free admission",
     "opening": "29 October 2026, 18:00",
     "statement": [
-      "The exhibition brings to the fore the work of architect Haralamb H. (Bubi) Georgescu, tracing his professional path between interwar Romania and the postwar United States.",
-      "From the projects carried out in Romania — including collaborations with Horia Creangă — to his later activity in the United States, the exhibition brings together archival drawings, photographs, documents, and materials from recent research, proposing a comparative reading of the two stages of his practice.",
-      "The exhibition is part of a broader effort to research, document, and recover the work of Haralamb Georgescu, continued through the Haralamb H. Georgescu Archive, a digital archive dedicated to projects and documents identified in Romania and in the United States of America."
+      "The exhibition originates in the doctoral research of arch. Corina (Nicola) Țugui, carried out within the Doctoral School of Architecture at UAUIM and dedicated to the work of Haralamb Georgescu. Conceived as a distinct cultural project, the exhibition seeks to bring the outcomes of this research beyond the academic framework through a selection of projects and documentary materials representative of the architect’s activity in Romania and in the United States of America.",
+      "The selection of projects aimed to highlight four aspects of modernism identified in Haralamb Georgescu’s work: Bucharest urban modernism, tempered modernism, Californian modernism, and experimental modernism. The interest of this reading lies both in the differences of approach that can be identified in the work of the same architect, and in the continuities that can be traced beyond the change of geographical, cultural, and professional context.",
+      "Haralamb Georgescu’s professional activity across two distinct geographical and cultural contexts also found expression in the spatial organisation of the exhibition. The two sections, dedicated to the Romanian period and to that in the United States of America, were differentiated both through the organisation of the exhibition route and through the configuration and materiality of the display furniture.",
+      "Original archival drawings, redrawn documentation, photographs, architectural models, 1:1 reproductions of furniture pieces designed by the architect, interviews, and publications offered visitors complementary ways of approaching Haralamb Georgescu’s personality and work."
     ]
   },
   "exhibitionPage": {
     "heading": "Exhibition",
-    "lead": "The work of architect Haralamb H. (Bubi) Georgescu, between interwar Romania and the postwar United States.",
-    "statement": "About the exhibition",
+    "lead": "Arch. Haralamb (Bubi) Georgescu — modernist horizons between Romania and the United States of America",
+    "statement": "Exhibition description",
+    "teamHeading": "Team",
+    "researchHeading": "Research, curation, and coordination",
+    "researchTeam": ["Corina (Nicola) Țugui"],
+    "designHeading": "Exhibition design",
+    "designTeam": [
+      "Corina (Nicola) Țugui",
+      "Maria Ghement",
+      "Raluca Grecea",
+      "Răzvan Drînceanu"
+    ],
+    "collaboratorsHeading": "Collaborators",
+    "collaborators": [
+      {
+        "role": "3D modelling and printing",
+        "people": [
+          "Irina-Ștefania Costea-Scobiola",
+          "Marius Costea-Scobiola"
+        ]
+      },
+      {
+        "role": "Exhibition furniture production and 1:1 furniture reproductions",
+        "people": ["Tudor Migia - PUBLIMPRES"]
+      },
+      {
+        "role": "Video and editing",
+        "people": ["Despina Bordeanu", "Bianca Popescu"]
+      },
+      {
+        "role": "Photography",
+        "people": [
+          "Răzvan Drînceanu",
+          "Alexandru Făsui",
+          "Remus Pencea — 360° photography and virtual tour"
+        ]
+      },
+      {
+        "role": "Installation and dismantling",
+        "people": [
+          "Răzvan Țurcanu",
+          "Alex Râță",
+          "Cătălin Țugui",
+          "Ioana Moncea"
+        ]
+      }
+    ],
+    "posterAlt": "Exhibition poster Haralamb (Bubi) Georgescu — Modernist Horizons",
     "visit": "Visit",
     "opening": "Opening",
+    "openingLead": "The exhibition opening, held on 29 October 2026, began with addresses by Prof. Dr. Arch. Sorin Vasilescu, Prof. Dr. Arch. Radu Teacă, and Prof. Dr. Arch. Nicolae Lascu, who offered distinct and complementary perspectives on Haralamb Georgescu’s personality and work. Following these speeches, the exhibition curator, Arch. Corina (Nicola) Țugui, shared with the audience several conclusions from her doctoral research, as well as a series of reference points for understanding the exhibition route.",
+    "openingPhotoFasui": "Photo: Alexandru Făsui",
+    "openingPhotoDrinceanu": "Photo: Răzvan Drînceanu",
+    "openingImageAltFasui": "Opening — Alexandru Făsui — photograph {n}",
+    "openingImageAltDrinceanu": "Opening — Răzvan Drînceanu — photograph {n}",
+    "galleryHeading": "Photo gallery",
+    "galleryPhotographer": "Photographer: Răzvan Drînceanu",
+    "galleryImageAlt": "Exhibition — photograph {n}",
+    "virtualTourHeading": "Virtual tour",
+    "virtualTourSoon": "Coming soon...",
+    "fundingHeading": "Funding",
+    "funding": [
+      "Cultural project funded by the Romanian Order of Architects, from the Architecture Stamp, through the Bucharest Territorial Branch.",
+      "Partners: Union of Architects of Romania (UAR), “Ion Mincu” University of Architecture and Urban Planning (UAUIM), /SAC."
+    ],
+    "logoOarAlt": "Romanian Order of Architects",
+    "logoTimbruAlt": "Architecture Stamp",
+    "logoOarBucurestiAlt": "OAR Bucharest Territorial Branch",
+    "logoUarAlt": "Union of Architects of Romania",
+    "logoUauimAlt": "“Ion Mincu” University of Architecture and Urban Planning",
+    "logoSacAlt": "/SAC",
+    "relatedEventsLead": "Over the three weeks of the exhibition, a series of related events accompanied the show — drawing workshops for pupils and students, guided walks through the exhibition, urban excursions, and open discussions. Through these, we set out to offer different audiences multiple ways of approaching Haralamb Georgescu’s work and, by extension, modernist architecture: from observing and interpreting the exhibited projects through drawing, to exploring the built fabric directly and debating the conservation and valorization of modernist heritage.",
+    "seoGeneralDescription": "Exhibition Haralamb (Bubi) Georgescu — modernist horizons between Romania and the USA (29 October – 19 November 2026, Mincu Gallery, UAUIM Bucharest): overview, team, photo gallery, and funding.",
+    "seoOpeningDescription": "Opening of the Haralamb (Bubi) Georgescu exhibition (29 October 2026, UAUIM): addresses, perspectives on the architect’s work, and opening-night photo gallery.",
+    "seoRelatedEventsDescription": "Related events for the Haralamb Georgescu exhibition: drawing workshops, guided walks, urban excursions, and discussions on modernist heritage.",
+    "relatedEventsImageAlt": "Related events — photograph {n}",
     "hours": "Hours",
     "days": "",
     "time": "",
@@ -92,44 +168,19 @@
     "heading": "About",
     "metaRole": "Digital archive",
     "metaYears": "1933–1977",
-    "lead": "A digital research platform dedicated to documenting and critically recovering the work of architect Haralamb H. (Bubi) Georgescu.",
+    "lead": "The Haralamb H. (Bubi) Georgescu Archive is a digital research platform dedicated to documenting and critically recovering the work of architect Haralamb H. (Bubi) Georgescu (1908–1977), whose professional activity unfolded between Romania and the United States of America.",
     "archiveHeading": "The archive",
     "intro": [
-      "The Haralamb H. (Bubi) Georgescu Archive is a digital research platform dedicated to the documentation and critical reassessment of the work of architect Haralamb H. (Bubi) Georgescu (1908–1977), whose professional activity unfolded between Romania and the United States of America.",
-      "The initiative is grounded in research conducted in public and private archives associated with these two geographical contexts, bringing together documentary sources, architectural drawings, photographs, built and unbuilt projects, field research, interviews, and correspondence. By correlating these materials, the project seeks to reconstruct a professional trajectory fragmented across geographies and archives, while developing a comprehensive perspective on Bubi Georgescu’s architecture.",
-      "The platform is conceived as an evolving research resource. The documentation of surviving buildings, the analysis of original sources, the redrawing of selected architectural documentation, and the recovery of professional memory contribute to expanding and, where new evidence requires it, reassessing the existing body of knowledge. The Archive is not intended to be exhaustive and remains open to new findings, additions, and revisions."
+      "The Haralamb H. (Bubi) Georgescu Archive is a digital research platform dedicated to documenting and critically recovering the work of architect Haralamb H. (Bubi) Georgescu (1908–1977), whose professional activity unfolded between Romania and the United States of America.",
+      "The initiative is grounded in research conducted in public and private archives in both countries and brings together documentary sources, architectural drawings, photographs, built and unbuilt projects, field research, interviews, and correspondence. By correlating these materials, the project seeks to reconstruct a professional trajectory fragmented across geographies and archives, and to outline an overall perspective on Bubi Georgescu’s architecture.",
+      "The platform is conceived as an evolving research tool. The documentation of surviving buildings, the analysis of original sources, the redrawing of part of the documentation, and the recovery of professional memory contribute to completing and, where new information requires it, reconsidering the known data. The Archive brings together the architect’s works identified to date, without claiming to be exhaustive, and remains open to new identifications, additions, and revisions.",
+      "The digital archive was conceived as documentary support for the exhibition “Arch. Haralamb (Bubi) Georgescu — modernist horizons between Romania and the United States of America,” held from 29 October to 19 November 2026 at Mincu Gallery of the “Ion Mincu” University of Architecture and Urban Planning in Bucharest.",
+      "QR codes integrated into the exhibition panels offered visitors the possibility to consult more extensive documentation of the projects on display. Complementing the exhibition, the platform allows both a deeper look at the works presented and the inclusion of projects and documentary materials that could not find a place in the exhibition space.",
+      "The digital archive thus ensures access to the research results after the exhibition ends, offering the possibility of continuously extending and updating the documentation."
     ],
-    "organizationHeading": "Organisation",
-    "researchHeading": "Research and coordination",
-    "coordinatorName": "Corina (Nicola) Țugui",
-    "coordinatorRole": "research, curatorial work, and project coordination",
-    "teamHeading": "Exhibition Design",
-    "team": [
-      "Corina (Nicola) Țugui",
-      "Maria Ghement",
-      "Raluca Grecea",
-      "Răzvan Drînceanu"
-    ],
-    "collaboratorsHeading": "Collaborators",
-    "collaborators": [
-      "Despina Bordeanu — video and editing",
-      "Irina-Ștefania Costea-Scobiola — 3D modelling and 3D printing",
-      "Marius Costea-Scobiola — 3D modelling and 3D printing",
-      "Tudor Migia / Publimpres — production of exhibition furniture and full-scale (1:1) furniture reproductions",
-      "Remus Pencea — 360° photography and virtual tour"
-    ],
-    "exhibitionHeading": "Exhibition",
-    "exhibition": [
-      "The digital archive accompanies the exhibition “Haralamb (Bubi) Georgescu. Modernist Horizons between Romania and the United States of America,” presented at the “Ion Mincu” University of Architecture and Urban Planning in Bucharest in October 2026.",
-      "Structured around the relationship between the two geographical and professional contexts of Bubi Georgescu’s activity, the exhibition brings together drawings, photographs, archival materials, interviews, and reconstructions to trace the continuities and transformations of his architecture.",
-      "The digital environment extends the research beyond the limits of the physical exhibition, providing access to projects, documents, and information that could not be incorporated into the exhibition itself. Bubi Georgescu’s work can thus be explored more broadly, beyond the selection required to construct the curatorial narrative.",
-      "The Archive becomes publicly accessible with the opening of the exhibition and can be consulted directly online or through QR codes integrated into the exhibition panels, establishing a direct connection between the materials displayed in the exhibition space and the extended content available digitally."
-    ],
-    "fundingHeading": "Funding and partners",
+    "fundingHeading": "Funding",
     "funding": [
-      "The exhibition “Haralamb (Bubi) Georgescu. Modernist Horizons between Romania and the U.S.A.,” a cultural project developed within the framework of the cultural programmes, projects, and activities of the territorial branches of the Romanian Order of Architects (OAR), is funded through the Architecture Stamp, administered by the Romanian Order of Architects.",
-      "Partners: Union of Architects of Romania (UAR), “Ion Mincu” University of Architecture and Urban Planning (UAUIM), Mincu Gallery, /SAC.",
-      "The development of the Haralamb H. (Bubi) Georgescu Archive, as a digital extension of the research and exhibition project, is supported by funding from the Union of Architects of Romania (UAR)."
+      "Cultural project funded by the Union of Architects of Romania, from the Architecture Stamp."
     ],
     "contactHeading": "Contact",
     "contactName": "The Haralamb H. (Bubi) Georgescu Archive",

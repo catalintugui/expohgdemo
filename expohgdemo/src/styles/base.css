@@ -106,6 +106,15 @@ button {
   padding-bottom: 0;
 }
 
+.main:has(> .statement:first-child),
+.main:has(.exhibition-page) {
+  padding-top: 0;
+}
+
+.main:has(.exhibition-page) {
+  padding-bottom: 0;
+}
+
 @media (min-width: 48rem) {
   .main {
     padding-block: var(--space-md);
@@ -113,6 +122,15 @@ button {
   }
 
   .main:has(.visit) {
+    padding-bottom: 0;
+  }
+
+  .main:has(> .statement:first-child),
+  .main:has(.exhibition-page) {
+    padding-top: 0;
+  }
+
+  .main:has(.exhibition-page) {
     padding-bottom: 0;
   }
 }
