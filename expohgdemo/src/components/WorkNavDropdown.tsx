@@ -43,13 +43,30 @@ export function WorkNavDropdown() {
   }, [location.pathname])
 
   useEffect(() => {
-    if (!menuOpen) return
-
-    function onPointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
+    function onOtherDropdownOpen(event: Event) {
+      const openId = (event as CustomEvent<string>).detail
+      if (openId !== menuId) {
         setMenuOpen(false)
         setOpenPeriod(null)
       }
+    }
+
+    document.addEventListener('nav-dropdown-open', onOtherDropdownOpen)
+    return () => {
+      document.removeEventListener('nav-dropdown-open', onOtherDropdownOpen)
+    }
+  }, [menuId])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node
+      // Ignore other nav controls so accordion clicks aren't stolen by layout shift
+      if (rootRef.current?.contains(target)) return
+      if ((target as Element).closest?.('.nav')) return
+      setMenuOpen(false)
+      setOpenPeriod(null)
     }
 
     function onKeyDown(event: KeyboardEvent) {
@@ -72,12 +89,31 @@ export function WorkNavDropdown() {
     setOpenPeriod(null)
   }
 
+  function toggleMenu() {
+    setMenuOpen((open) => {
+      const next = !open
+      if (next) {
+        document.dispatchEvent(
+          new CustomEvent('nav-dropdown-open', { detail: menuId }),
+        )
+      } else {
+        setOpenPeriod(null)
+      }
+      return next
+    })
+  }
+
   return (
     <div
       ref={rootRef}
       className={menuOpen ? 'nav-dropdown is-open' : 'nav-dropdown'}
       onMouseEnter={() => {
-        if (isDesktop) setMenuOpen(true)
+        if (isDesktop) {
+          document.dispatchEvent(
+            new CustomEvent('nav-dropdown-open', { detail: menuId }),
+          )
+          setMenuOpen(true)
+        }
       }}
       onMouseLeave={() => {
         if (isDesktop) closeAll()
@@ -89,12 +125,7 @@ export function WorkNavDropdown() {
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         aria-controls={menuId}
-        onClick={() => {
-          setMenuOpen((open) => {
-            if (open) setOpenPeriod(null)
-            return !open
-          })
-        }}
+        onClick={toggleMenu}
       >
         {t.nav.work}
         <span className="nav-dropdown__caret" aria-hidden="true" />

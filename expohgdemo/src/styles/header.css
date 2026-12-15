@@ -463,16 +463,34 @@
   left: 0;
   right: 0;
   z-index: 30;
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 1px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.35rem);
   background: var(--line-light);
-  border: 1px solid var(--line-light);
-  box-shadow: 0 8px 20px rgba(26, 26, 26, 0.1);
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    max-height 0.32s ease,
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .nav.is-open {
-  display: flex;
+  max-height: min(80vh, 42rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  border-color: var(--line-light);
+  box-shadow: 0 8px 20px rgba(26, 26, 26, 0.1);
 }
 
 @media (min-width: 48rem) {
@@ -487,9 +505,15 @@
     flex-direction: row;
     align-items: center;
     gap: var(--space-md);
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
     background: none;
     border: none;
     box-shadow: none;
+    transition: none;
   }
 }
 
@@ -659,7 +683,7 @@
   border-right: 3px solid transparent;
   border-top: 4px solid currentColor;
   opacity: 0.7;
-  transition: transform 0.15s ease;
+  transition: transform 0.22s ease;
 }
 
 .nav-dropdown.is-open .nav-dropdown__caret {
@@ -667,43 +691,68 @@
 }
 
 .nav-dropdown__menu {
-  position: absolute;
-  top: 100%;
-  left: -1px;
-  right: -1px;
+  position: static;
   z-index: 20;
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--bg);
-  border: 1px solid var(--line-light);
-  border-top: none;
-  box-shadow: 0 8px 20px rgba(26, 26, 26, 0.1);
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.15s ease, visibility 0.15s ease;
+  background: var(--bg);
+  border: none;
+  border-top: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.22s ease,
+    border-color 0.22s ease;
 }
 
 .nav-dropdown.is-open .nav-dropdown__menu {
+  max-height: 28rem;
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
+  border-top-color: var(--line-light);
 }
 
 .nav-dropdown__menu[hidden] {
-  display: none;
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (min-width: 48rem) {
   .nav-dropdown__menu {
+    position: absolute;
+    top: 100%;
     left: auto;
     right: auto;
+    width: auto;
     min-width: 14rem;
+    max-height: none;
+    overflow: visible;
     padding-top: 0.5rem;
     background: transparent;
     border: none;
+    border-top: none;
     box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+  }
+
+  .nav-dropdown.is-open .nav-dropdown__menu {
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-top-color: transparent;
   }
 
   .nav-dropdown__menu::before {
@@ -717,6 +766,8 @@
 
   .nav-dropdown__menu[hidden] {
     display: block;
+    max-height: none;
+    overflow: visible;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -843,13 +894,17 @@
   padding: 0;
   list-style: none;
   background: var(--bg-alt);
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid transparent;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   max-height: 0;
   overflow: hidden;
-  transition: opacity 0.15s ease, visibility 0.15s ease, max-height 0.2s ease;
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    max-height 0.3s ease,
+    border-color 0.22s ease;
 }
 
 .nav-dropdown__item--has-submenu.is-open > .nav-dropdown__submenu {
@@ -857,6 +912,7 @@
   visibility: visible;
   pointer-events: auto;
   max-height: 20rem;
+  border-top-color: var(--line-light);
 }
 
 .nav-dropdown__submenu[hidden] {

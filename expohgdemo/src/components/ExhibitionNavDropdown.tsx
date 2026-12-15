@@ -38,12 +38,26 @@ export function ExhibitionNavDropdown() {
   }, [location.pathname])
 
   useEffect(() => {
+    function onOtherDropdownOpen(event: Event) {
+      const openId = (event as CustomEvent<string>).detail
+      if (openId !== menuId) setMenuOpen(false)
+    }
+
+    document.addEventListener('nav-dropdown-open', onOtherDropdownOpen)
+    return () => {
+      document.removeEventListener('nav-dropdown-open', onOtherDropdownOpen)
+    }
+  }, [menuId])
+
+  useEffect(() => {
     if (!menuOpen) return
 
     function onPointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setMenuOpen(false)
-      }
+      const target = event.target as Node
+      // Ignore other nav controls so accordion clicks aren't stolen by layout shift
+      if (rootRef.current?.contains(target)) return
+      if ((target as Element).closest?.('.nav')) return
+      setMenuOpen(false)
     }
 
     function onKeyDown(event: KeyboardEvent) {
@@ -64,12 +78,29 @@ export function ExhibitionNavDropdown() {
     setMenuOpen(false)
   }
 
+  function toggleMenu() {
+    setMenuOpen((open) => {
+      const next = !open
+      if (next) {
+        document.dispatchEvent(
+          new CustomEvent('nav-dropdown-open', { detail: menuId }),
+        )
+      }
+      return next
+    })
+  }
+
   return (
     <div
       ref={rootRef}
       className={menuOpen ? 'nav-dropdown is-open' : 'nav-dropdown'}
       onMouseEnter={() => {
-        if (isDesktop) setMenuOpen(true)
+        if (isDesktop) {
+          document.dispatchEvent(
+            new CustomEvent('nav-dropdown-open', { detail: menuId }),
+          )
+          setMenuOpen(true)
+        }
       }}
       onMouseLeave={() => {
         if (isDesktop) closeMenu()
@@ -81,7 +112,7 @@ export function ExhibitionNavDropdown() {
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         aria-controls={menuId}
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={toggleMenu}
       >
         {t.nav.exhibition}
         <span className="nav-dropdown__caret" aria-hidden="true" />

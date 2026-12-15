@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useRef, useState } from 'react'
+import { ImageLightbox } from './ImageLightbox'
 
 type ProjectSliderProps = {
   images: string[]
@@ -20,7 +20,6 @@ export function ProjectSlider({
 }: ProjectSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [fullscreenIndex, setFullscreenIndex] = useState<number | null>(null)
-  const isFullscreen = fullscreenIndex !== null
 
   function scrollBy(direction: -1 | 1) {
     const track = trackRef.current
@@ -33,47 +32,6 @@ export function ProjectSlider({
       behavior: 'smooth',
     })
   }
-
-  function stepFullscreen(direction: -1 | 1) {
-    if (fullscreenIndex === null || images.length === 0) return
-    const next = (fullscreenIndex + direction + images.length) % images.length
-    setFullscreenIndex(next)
-  }
-
-  useEffect(() => {
-    if (!isFullscreen) return
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setFullscreenIndex(null)
-        return
-      }
-
-      if (images.length === 0) return
-
-      if (event.key === 'ArrowLeft') {
-        setFullscreenIndex((current) =>
-          current === null ? current : (current - 1 + images.length) % images.length,
-        )
-      } else if (event.key === 'ArrowRight') {
-        setFullscreenIndex((current) =>
-          current === null ? current : (current + 1) % images.length,
-        )
-      }
-    }
-
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [isFullscreen, images.length])
-
-  const fullscreenSrc =
-    fullscreenIndex !== null ? images[fullscreenIndex] : null
 
   return (
     <div className="project-slider">
@@ -98,7 +56,10 @@ export function ProjectSlider({
 
       <div ref={trackRef} className="project-slider__track">
         {images.map((src, index) => (
-          <div key={`${src || 'placeholder'}-${index}`} className="project-slider__slide">
+          <div
+            key={`${src || 'placeholder'}-${index}`}
+            className="project-slider__slide"
+          >
             {src ? (
               <button
                 type="button"
@@ -106,7 +67,11 @@ export function ProjectSlider({
                 onClick={() => setFullscreenIndex(index)}
                 aria-label={`${title} — ${index + 1}`}
               >
-                <img src={src} alt={`${title} — ${index + 1}`} loading="lazy" />
+                <img
+                  src={src}
+                  alt={`${title} — ${index + 1}`}
+                  loading="lazy"
+                />
               </button>
             ) : (
               <div
@@ -119,73 +84,20 @@ export function ProjectSlider({
         ))}
       </div>
 
-      {isFullscreen
-        ? createPortal(
-            <div
-              className="project-slider-fs"
-              role="dialog"
-              aria-modal="true"
-              aria-label={title}
-              onClick={() => setFullscreenIndex(null)}
-            >
-              <button
-                type="button"
-                className="project-slider-fs__close"
-                onClick={() => setFullscreenIndex(null)}
-                aria-label={closeLabel}
-              >
-                ×
-              </button>
-
-              <button
-                type="button"
-                className="project-slider-fs__nav project-slider-fs__nav--prev"
-                onClick={(event) => {
-                  event.stopPropagation()
-                  stepFullscreen(-1)
-                }}
-                aria-label={prevLabel}
-              >
-                ←
-              </button>
-
-              <div
-                className="project-slider-fs__stage"
-                onClick={(event) => event.stopPropagation()}
-              >
-                {fullscreenSrc ? (
-                  <img
-                    className="project-slider-fs__image"
-                    src={fullscreenSrc}
-                    alt={`${title} — ${(fullscreenIndex ?? 0) + 1}`}
-                  />
-                ) : (
-                  <div
-                    className="project-slider-fs__placeholder"
-                    role="img"
-                    aria-label={`${placeholderLabel} ${title}`}
-                  />
-                )}
-                <p className="project-slider-fs__count">
-                  {(fullscreenIndex ?? 0) + 1} / {images.length}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className="project-slider-fs__nav project-slider-fs__nav--next"
-                onClick={(event) => {
-                  event.stopPropagation()
-                  stepFullscreen(1)
-                }}
-                aria-label={nextLabel}
-              >
-                →
-              </button>
-            </div>,
-            document.body,
-          )
-        : null}
+      {fullscreenIndex !== null ? (
+        <ImageLightbox
+          images={images}
+          index={fullscreenIndex}
+          title={title}
+          prevLabel={prevLabel}
+          nextLabel={nextLabel}
+          closeLabel={closeLabel}
+          placeholderLabel={placeholderLabel}
+          getAlt={(imageIndex) => `${title} — ${imageIndex + 1}`}
+          onIndexChange={(next) => setFullscreenIndex(next)}
+          onClose={() => setFullscreenIndex(null)}
+        />
+      ) : null}
     </div>
   )
 }
