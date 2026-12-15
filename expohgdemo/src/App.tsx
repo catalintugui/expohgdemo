@@ -6,6 +6,9 @@ import { HomePage } from './pages/HomePage'
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
 )
+const ContributePage = lazy(() =>
+  import('./pages/ContributePage').then((m) => ({ default: m.ContributePage })),
+)
 const ExhibitionPage = lazy(() =>
   import('./pages/ExhibitionPage').then((m) => ({ default: m.ExhibitionPage })),
 )
@@ -40,6 +43,7 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="exhibition" element={<ExhibitionIndexRedirect />} />
           <Route path="exhibition/:section" element={<ExhibitionPage />} />
+          <Route path="contribute" element={<ContributePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="work/romania/:category/:slug" element={<ProjectPage />} />
