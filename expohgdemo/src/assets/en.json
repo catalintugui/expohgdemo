@@ -28,6 +28,8 @@
     "contribute": "Contribute",
     "about": "About us",
     "mainAria": "Main",
+    "menuOpenAria": "Open menu",
+    "menuCloseAria": "Close menu",
     "languageAria": "Language",
     "searchAria": "Search",
     "searchPlaceholder": "Search"
