@@ -25,6 +25,7 @@
     "work": "Work",
     "workRomania": "1933 - 1947 | ROMANIA",
     "workSua": "1947 - 1977 | USA",
+    "contribute": "Contribute",
     "about": "About us",
     "mainAria": "Main",
     "languageAria": "Language",
@@ -163,6 +164,20 @@
   "error": {
     "message": "An unexpected error occurred.",
     "homeLink": "Back to homepage"
+  },
+  "contributePage": {
+    "heading": "An archive under construction",
+    "metaLabel": "Contribute",
+    "sectionHeading": "Contribute",
+    "seoTitle": "Contribute — Haralamb Georgescu",
+    "seoDescription": "Contribute to the Haralamb H. Georgescu digital archive with information, documents, photographs, or testimonies about the architect’s life and work. Contact: contact@haralamb-georgescu.ro",
+    "intro": [
+      "The Haralamb H. Georgescu digital archive is an ongoing research project.",
+      "If you hold information, documents, photographs, or testimonies related to the architect’s life and work, we invite you to join this effort and help complete the archive."
+    ],
+    "emailLine": "You can write to us at contact@haralamb-georgescu.ro",
+    "email": "contact@haralamb-georgescu.ro",
+    "cta": "Email us"
   },
   "aboutPage": {
     "heading": "About",

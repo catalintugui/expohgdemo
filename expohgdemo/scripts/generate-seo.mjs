@@ -85,6 +85,16 @@ function withEmptyRoot(html) {
   )
 }
 
+function injectJsonLd(html, jsonLd) {
+  if (!jsonLd) return html
+  const script = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
+  // Insert after the sitewide graph so page-specific schema is discoverable.
+  return html.replace(
+    /(<script type="application\/ld\+json">[\s\S]*?<\/script>)/,
+    `$1\n    ${script}`,
+  )
+}
+
 function injectRoot(html, bodyHtml) {
   return withEmptyRoot(html).replace(
     /<div id="root"><\/div>/,
@@ -133,6 +143,7 @@ async function writeRouteHtml(template, route) {
       : route
 
   let html = replaceMeta(template, metaRoute)
+  html = injectJsonLd(html, route.jsonLd)
   html = injectRoot(html, route.body)
   await writeFile(filePath, html, 'utf8')
 }
@@ -224,6 +235,7 @@ async function main() {
   }))
 
   const sharedLinks = [
+    { href: '/contribute', label: ro.nav.contribute },
     { href: '/about', label: ro.homePage.exploreAbout },
     { href: '/exhibition/general', label: ro.homePage.exploreExhibition },
     ...exhibitionLinks.slice(1),
@@ -231,7 +243,7 @@ async function main() {
     { href: '/work/usa/housing', label: `${ro.homePage.exploreWork} — SUA` },
   ]
 
-  /** @type {Array<{path: string, title: string, description: string, body: string, image?: string, priority?: string, changefreq?: string, skipSitemap?: boolean}>} */
+  /** @type {Array<{path: string, title: string, description: string, body: string, image?: string, priority?: string, changefreq?: string, skipSitemap?: boolean, jsonLd?: object}>} */
   const routes = []
 
   routes.push({
@@ -245,6 +257,45 @@ async function main() {
       lead: ro.homePage.lead,
       paragraphs: ro.homePage.body,
       links: sharedLinks,
+    }),
+  })
+
+  routes.push({
+    path: '/contribute',
+    title: ro.contributePage.seoTitle,
+    description: ro.contributePage.seoDescription,
+    priority: '0.9',
+    changefreq: 'monthly',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      '@id': absoluteUrl('/contribute'),
+      name: ro.contributePage.seoTitle,
+      description: ro.contributePage.seoDescription,
+      url: absoluteUrl('/contribute'),
+      inLanguage: ['ro', 'en'],
+      isPartOf: {
+        '@id': `${SITE_URL}/#website`,
+      },
+      about: {
+        '@id': `${SITE_URL}/#archive`,
+      },
+      mainEntity: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Arhiva Haralamb H. (Bubi) Georgescu',
+        email: ro.contributePage.email,
+        url: `${SITE_URL}/`,
+      },
+    },
+    body: seoShell({
+      heading: ro.contributePage.seoTitle,
+      lead: ro.contributePage.heading,
+      paragraphs: [
+        ...ro.contributePage.intro,
+        ro.contributePage.emailLine,
+      ],
+      links: sharedLinks.filter((link) => link.href !== '/contribute'),
     }),
   })
 

@@ -32,6 +32,12 @@ export function Header() {
           <ExhibitionNavDropdown />
           <WorkNavDropdown />
           <NavLink
+            to="/contribute"
+            className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+          >
+            {t.nav.contribute}
+          </NavLink>
+          <NavLink
             to="/about"
             className={({ isActive }) => (isActive ? 'is-active' : undefined)}
           >

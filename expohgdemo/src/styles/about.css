@@ -245,3 +245,25 @@
 .about-details__block a:hover {
   border-bottom-color: var(--ink);
 }
+
+.contribute-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-md);
+  padding: 0.7rem 1.25rem;
+  font-size: var(--size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  width: fit-content;
+  max-width: 100%;
+  break-inside: avoid;
+}
+
+.contribute-cta:hover {
+  color: var(--ink);
+  background: transparent;
+}
